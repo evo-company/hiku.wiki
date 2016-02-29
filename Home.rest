@@ -18,7 +18,7 @@ entities are not always possible or practical to map as 1:1 to the database sche
     Every piece of knowledge must have a single, unambiguous, authoritative
     representation within a system.
 
-– This is a quote from DRY principle, it is not means to stop copy&paste, it says that
+– This is a quote from DRY principle, it says that
 business logic (domain logic) should have only one single definition and
 should be reused everywhere in the project. Here we are trying to make this possible
 and practical to use.
