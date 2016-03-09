@@ -25,22 +25,22 @@ Graphs consists from edges, fields and links.
 
 Field has two types:
 
-- alone fields, not within an edge;
+- standalone fields;
 - edge fields.
 
 Edges has two types:
 
-- single and global;
-- multiple number, referenced by unique key.
+- single -- visible in global scope;
+- multiple -- referenced by unique key.
 
 Link has also only two types:
 
-- link to one instance (1 or none);
+- link to single instance (none or 1);
 - link to multiple instances (0 and more).
 
-Links are simple functions, which return keys for related edge using
+Links are just functions which return keys of related edges.
 
-All the application data can be described using these edges and links.
+All the application data structure can be described using these edges and links.
 
 Two-level Graph
 ~~~~~~~~~~~~~~~
