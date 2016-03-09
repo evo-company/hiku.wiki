@@ -1,9 +1,4 @@
-Hiku
-====
-
-Library to design Graph APIs everywhere
-
-:Status: *under active development*
+**Hiku** is a library to design Graph APIs
 
 Why graphs? – They are flexible, easy to compose and because of that,
 they are easy to reuse.
