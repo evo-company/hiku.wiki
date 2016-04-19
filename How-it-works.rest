@@ -1,1 +1,0 @@
-Here you will find out how query processing designed to work.
