@@ -1,1 +1,0 @@
-`Hiku` uses custom mini-language (DSL), to declaratively describe how internal data sources should be transformed into public data source. It helps hide implementation details and show high-level information to the consumers.
