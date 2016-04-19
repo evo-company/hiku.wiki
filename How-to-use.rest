@@ -1,1 +1,0 @@
-Here is how to implement Graph API in your application.
