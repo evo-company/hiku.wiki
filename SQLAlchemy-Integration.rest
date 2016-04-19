@@ -1,1 +1,0 @@
-To integrate SQL data sources into Graph API it is not necessary to use SQLAlchemy's ORM, we will need just tables, defined using SQLAlchemy's Core SQL layer.
