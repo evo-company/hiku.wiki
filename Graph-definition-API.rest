@@ -1,0 +1,90 @@
+Graph in `Hiku` is defined by edges, fields and links. These objects are using
+simple functions to fetch any data from any source. Function signatures are
+initially chosen to make data fetching as efficient as possible. So there are
+no `N+1` queries possible and graph execution can be performed concurrently.
+
+Graph
+~~~~~
+
+*class* ``hiku.graph.Graph(items)``
+
+- ``items: List[Union[Edge, Link, Field]]`` - list of entities to describe graph.
+
+Edge
+~~~~
+
+*class* ``hiku.graph.Edge(name, fields, *, doc=None)``
+
+- ``name: str`` - name of the edge;
+- ``fields: List[Union[Field, Link]]`` - list of fields and links;
+- ``doc: Optional[str]`` - edge description.
+
+Field
+~~~~~
+
+*class* ``hiku.graph.Field(name, type, func, *, options=None, doc=None)``
+
+*class* ``hiku.graph.Field(name, func, *, options=None, doc=None)``
+
+Typing is optional, so there are two class signatures. Types are useful
+when you need to dump graph's schema and statically verify client's code.
+
+- ``name: str`` - name of the field;
+- ``type: hiku.types.Type`` - type of the field;
+- ``func: Union[FunctionType, CoroutineType]`` - function to resolve fields data;
+- ``options: Optional[List[Option]]`` - list of accepted options;
+- ``doc: Optional[str]`` - field description.
+
+Field function's protocol:
+
+.. code-block:: python
+
+  def fields_func(fields: Tuple[hiku.query.Field]) -> Tuple[Any]:
+      """Resolves fields of the singleton edge"""
+
+  def fields_func(fields: Tuple[hiku.query.Field], ids: List[ID]) -> List[Tuple[Any]]:
+      """Resolves fields of the edge, referenced by identity"""
+
+Link
+~~~~
+
+*class* ``hiku.graph.Link(name, func, *, edge, requires, to_list, options=None, doc=None)``
+
+Links are used to point to other edges.
+
+- ``name: str`` - name of the link;
+- ``func: Union[FunctionType, CoroutineType]`` - function to resolve linked edge ids;
+- ``edge: str`` - name of the linked edge;
+- ``requires: Optional[str]`` - field name, which is used to associate this edge with linked edge;
+- ``to_list: bool`` - `True` if this link points to many edges, and `False` otherwise;
+- ``options: Optional[List[Option]]`` - list of accepted options;
+- ``doc: Optional[str]`` - link description.
+
+Link function's protocol:
+
+.. code-block:: python
+
+  MaybeID = Union[ID, Nothing]
+
+  def link_func() -> MaybeID:
+      """Link from one to one"""
+
+  def link_func() -> List[ID]:
+      """Link from one to many"""
+
+  def link_func(ids: List[ID]) -> List[MaybeID]:
+      """Link from many to one"""
+
+  def link_func(ids: List[ID]) -> List[List[ID]]:
+      """Link from many to many"""
+
+Option
+~~~~~~
+
+*class* ``hiku.graph.Option(name, type, *, default=None)``
+
+*class* ``hiku.graph.Option(name, *, default=None)``
+
+- ``name: str`` - name of the option;
+- ``type: hiku.types.Type`` - type of the option;
+- ``default: Any`` - default option value;
