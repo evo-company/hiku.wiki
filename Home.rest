@@ -21,26 +21,18 @@ and practical to use.
 Concepts
 ~~~~~~~~
 
-Graphs consists from edges, fields and links.
+Graphs are composed of edges, fields and links.
 
-Field has two types:
+You can define fields, links and edges right in the implicit **root** of the
+graph, which means that to access them, you do not need to know their
+identity (ID), so they are singleton objects.
 
-- standalone fields;
-- edge fields.
+All other data (probably the largest) are represented in the form of a
+network of edges, which should be referenced by identity and can only
+be reached via a link.
 
-Edges has two types:
-
-- single -- visible in global scope;
-- multiple -- referenced by unique key.
-
-Link has also only two types:
-
-- link to single instance (none or 1);
-- link to multiple instances (0 and more).
-
-Links are just functions which return keys of related edges.
-
-All the application data structure can be described using these edges and links.
+There are two types of links: pointing to one object and pointing
+to many objects.
 
 Two-level Graph
 ~~~~~~~~~~~~~~~
