@@ -1,7 +1,10 @@
 **Hiku** is a library to design Graph APIs
 
-Why graphs? – They are flexible, easy to compose and because of that,
-they are easy to reuse.
+Why graphs? – They are simple, predictable, flexible, easy to compose and
+because of that, they are easy to reuse.
+
+Hiku is intended to be an answer for questions about how to speak to your
+services, how to implement them and how to avoid ORMs usage.
 
 Why not ORM? – Databases are too low level, they are implementation details of the
 application/service. It is hard to abstract them properly, even with very smart and
