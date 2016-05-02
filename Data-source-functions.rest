@@ -10,7 +10,7 @@
       """Link from one to one"""
 
 
-  def link() -> List[MaybeID]:
+  def link() -> List[ID]:
       """Link from one to many"""
 
 
@@ -18,5 +18,5 @@
       """Link from many to one"""
 
 
-  def link(ids: List[ID]) -> List[List[MaybeID]]:
+  def link(ids: List[ID]) -> List[List[ID]]:
       """Link from many to many"""
