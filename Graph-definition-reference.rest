@@ -82,7 +82,7 @@ Link function's protocol:
 .. code-block:: python
 
   ID = Hashable
-  MaybeID = Union[ID, hiku.engine.Nothing]
+  MaybeID = Union[ID, hiku.graph.Nothing]
 
   def link_func() -> MaybeID:
       """Link to maybe one"""
