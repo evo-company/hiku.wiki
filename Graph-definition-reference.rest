@@ -53,7 +53,8 @@ Field function's protocol:
   def fields_func(fields: Sequence[hiku.query.Field]) -> Sequence[Any]:
       """Resolves field values in the root edge"""
 
-  def fields_func(fields: Sequence[hiku.query.Field], ids: Sequence[ID]) -> Sequence[Sequence[Any]]:
+  def fields_func(fields: Sequence[hiku.query.Field], ids: Sequence[ID])
+      -> Sequence[Sequence[Any]]:
       """Resolves field values in regular edges"""
 
 Link
