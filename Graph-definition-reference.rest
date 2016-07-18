@@ -64,7 +64,7 @@ Link
 Links are used to point to other edges.
 
 - ``name: str`` - name of the link
-- ``type: Union[hiku.graph.Maybe, hiku.graph.One, hiku.graph.Many]
+- ``type: Union[hiku.graph.Maybe, hiku.graph.One, hiku.graph.Many]``
 - ``func: Union[Callable, Coroutine]`` - function to resolve linked edge ids
 - ``edge: str`` - name of the linked edge
 - ``requires: Optional[str]`` - field name, which is used to associate this edge with linked edge
