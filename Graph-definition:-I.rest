@@ -12,6 +12,8 @@ And let's create a Python module for our playground (for example ``sandbox.py``)
 
 .. code-block:: python
 
+  from datetime import datetime
+
   from hiku.graph import Graph, Root, Edge, Field, Link
   from hiku.engine import Engine
   from hiku.executors.sync import SyncExecutor
@@ -21,7 +23,7 @@ And let's create a Python module for our playground (for example ``sandbox.py``)
   
   graph = Graph([
       Root([
-          Field('foo', lambda _: ['bar']),
+          Field('datetime', lambda _: [datetime.now().isoformat()]),
       ]),
   ])
   
@@ -32,6 +34,8 @@ And let's create a Python module for our playground (for example ``sandbox.py``)
       app = ConsoleApplication(graph, engine, debug=True)
       http_server = make_server('localhost', 5000, app)
       http_server.serve_forever()
+
+`Reference:` Graph_, Root_, Field_
 
 This is the simplest graph with only one field in the root edge. You can try
 to query this field using special web console, which will start when we
@@ -45,12 +49,109 @@ Just open http://localhost:5000/ in your browser and make first query:
 
 .. code-block:: clojure
 
-  [:foo]
+  [:datetime]
 
 You should get this result:
 
 .. code-block:: javascript
 
   {
-    "foo": "bar"
+    "datetime": "2015-10-21T07:28:00.000000"
   }
+
+In the reference documentation you can learn about
+Field_ class and it's arguments. As you can see, we are using
+lambda-function as ``func`` argument and ignoring first positional
+argument. This argument is a ``fields`` argument of type
+``Sequence[hiku.qeury.Field]``. It is ignored because this function
+is used only to resolve one fields value.
+
+Introducing Edge and Link
+~~~~~~~~~~~~~~~~~~~~~~~~~
+
+This is cool, but what if we want to return some application data?
+First of all lets define our data:
+
+.. code-block:: python
+
+  data = {
+      'character': {
+          1: {
+              'name': 'James T. Kirk',
+              'species': 'Human',
+          },
+          2: {
+              'name': 'Spock',
+              'species': 'Vulcan/Human',
+          },
+          3: {
+              'name': 'Leonard McCoy',
+              'species': 'Human',
+          },
+      },
+  }
+
+Then lets extend our graph with one Edge_ and one Link_:
+
+.. code-block:: python
+
+  def get_character_data(fields, ids):
+      for id_ in ids:
+          character = data['character'][id_]
+          yield [character[field.name] for field in fields]
+  
+  graph = Graph([
+      Edge('character', [
+          Field('name', get_character_data),
+          Field('species', get_character_data),
+      ]),
+      Root([
+          Field('datetime', lambda _: [datetime.now().isoformat()]),
+          Link('characters', Many, lambda: [1, 2, 3],
+               edge='character', requires=None),
+      ]),
+  ])
+
+Then you will be able to try this query in the console:
+
+.. code-block:: clojure
+
+  [{:characters [:name :species]}]
+
+And get this result:
+
+.. code-block:: javascript
+
+  {
+    "characters": [
+      {
+        "species": "Human",
+        "name": "James T. Kirk"
+      },
+      {
+        "species": "Vulcan/Human",
+        "name": "Spock"
+      },
+      {
+        "species": "Human",
+        "name": "Leonard McCoy"
+      }
+    ]
+  }
+
+``get_character_data`` function is used to resolve values for two
+fields in the `character` edge. As you can see
+it returns basically a list of lists with values in the same order as
+it was requested in arguments (order of ids and fields should be
+preserved).
+
+This gives us ability to resolve some fields simultaneously for
+different objects in just one simple function when this is possible and
+will improve performance (to eliminate N+1 problem and load related
+data together).
+
+.. _Graph: ../Reference:-graph#graph
+.. _Edge: ../Reference:-graph#edge
+.. _Root: ../Reference:-graph#rootedge
+.. _Field: ../Reference:-graph#field
+.. _Link: ../Reference:-graph#link
