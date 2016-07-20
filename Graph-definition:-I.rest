@@ -1,0 +1,56 @@
+Prerequisites
+~~~~~~~~~~~~~
+
+Here we will try to describe our first graph. To begin with we
+will need to setup an environment:
+
+.. code-block:: shell
+
+  $ pip install hiku
+
+And let's create a Python module for our playground (for example ``sandbox.py``):
+
+.. code-block:: python
+
+  from hiku.graph import Graph, Root, Edge, Field, Link
+  from hiku.engine import Engine
+  from hiku.executors.sync import SyncExecutor
+  
+  
+  engine = Engine(SyncExecutor())
+  
+  graph = Graph([
+      Root([
+          Field('foo', lambda _: ['bar']),
+      ]),
+  ])
+  
+  
+  if __name__ == '__main__':
+      from wsgiref.simple_server import make_server
+      from hiku.console.ui import ConsoleApplication
+      app = ConsoleApplication(graph, engine, debug=True)
+      http_server = make_server('localhost', 5000, app)
+      http_server.serve_forever()
+
+This is the simplest graph with only one field in the root edge. You can try
+to query this field using special web console, which will start when we
+will try to run our module:
+
+.. code-block:: shell
+
+  $ python sandbox.py
+
+Just open http://localhost:5000/ in your browser and make first query:
+
+.. code-block:: clojure
+
+  [:foo]
+
+You should get this result:
+
+.. code-block:: javascript
+
+  {
+    "foo": "bar"
+  }

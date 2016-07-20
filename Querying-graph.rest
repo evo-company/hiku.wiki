@@ -1,9 +1,0 @@
-Query field in the root edge:
-
-.. code-block:: clojure
-
-  [:foo]
-
-.. code-block:: javascript
-
-  {'foo': value}
