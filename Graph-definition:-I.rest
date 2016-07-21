@@ -72,18 +72,9 @@ First of all lets define our data:
 
   data = {
       'character': {
-          1: {
-              'name': 'James T. Kirk',
-              'species': 'Human',
-          },
-          2: {
-              'name': 'Spock',
-              'species': 'Vulcan/Human',
-          },
-          3: {
-              'name': 'Leonard McCoy',
-              'species': 'Human',
-          },
+          1: dict(name='James T. Kirk', species='Human'),
+          2: dict(name='Spock',         species='Vulcan/Human'),
+          3: dict(name='Leonard McCoy', species='Human'),
       },
   }
 
@@ -145,6 +136,130 @@ This gives us ability to resolve some fields simultaneously for
 different objects in just one simple function when this is possible and
 will improve performance (to eliminate N+1 problem and load related
 data together).
+
+Linking Edge to Edge
+~~~~~~~~~~~~~~~~~~~~
+
+Let's extend our data with one more entity - `actor`:
+
+.. code-block:: python
+
+  data = {
+      'character': {
+          1: dict(id=1, name='James T. Kirk', species='Human'),
+          2: dict(id=2, name='Spock',         species='Vulcan/Human'),
+          3: dict(id=3, name='Leonard McCoy', species='Human'),
+      },
+      'actor': {
+          1: dict(id=1, name='William Shatner', character_id=1),
+          2: dict(id=2, name='Leonard Nimoy',   character_id=2),
+          3: dict(id=3, name='DeForest Kelley', character_id=3),
+          4: dict(id=4, name='Chris Pine',      character_id=1),
+          5: dict(id=5, name='Zachary Quinto',  character_id=2),
+          6: dict(id=6, name='Karl Urban',      character_id=3),
+      },
+  }
+
+And actor will have a reference to the played character - `character_id`.
+
+.. code-block:: python
+
+  def get_character_data(fields, ids):
+      for id_ in ids:
+          character = data['character'][id_]
+          yield [character[field.name] for field in fields]
+  
+  def get_actor_data(fields, ids):
+      for id_ in ids:
+          actor = data['actor'][id_]
+          yield [actor[field.name] for field in fields]
+  
+  def actors_link(ids):
+      mapping = defaultdict(list)
+      for row in data['actor'].values():
+          mapping[row['character_id']].append(row['id'])
+      return [mapping[id_] for id_ in ids]
+  
+  def character_link(ids):
+      mapping = {}
+      for row in data['actor'].values():
+          mapping[row['id']] = row['character_id']
+      return [mapping[id_] for id_ in ids]
+  
+  graph = Graph([
+      Edge('character', [
+          Field('id', get_character_data),
+          Field('name', get_character_data),
+          Field('species', get_character_data),
+          Link('actors', Many, actors_link,
+               edge='actor', requires='id'),
+      ]),
+      Edge('actor', [
+          Field('id', get_actor_data),
+          Field('name', get_actor_data),
+          Link('character', One, character_link,
+               edge='character', requires='id'),
+      ]),
+      Root([
+          Field('datetime', lambda _: [datetime.now().isoformat()]),
+          Link('characters', Many, lambda: [1, 2, 3],
+               edge='character', requires=None),
+      ]),
+  ])
+
+.. code-block:: clojure
+
+  [{:characters [:name {:actors [:name]}]}]
+
+.. code-block:: javascript
+
+  {
+    "characters": [
+      {
+        "name": "James T. Kirk",
+        "actors": [
+          {
+            "name": "William Shatner"
+          },
+          {
+            "name": "Chris Pine"
+          }
+        ]
+      },
+      { ... },
+      { ... }
+    ]
+  }
+
+.. code-block:: clojure
+
+  [{:characters [:name {:actors [:name {:character [:id]}]}]}]
+
+.. code-block:: javascript
+
+  {
+    "characters": [
+      {
+        "name": "James T. Kirk",
+        "actors": [
+          {
+            "name": "William Shatner",
+            "character": {
+              "id": 1
+            }
+          },
+          {
+            "name": "Chris Pine",
+            "character": {
+              "id": 1
+            }
+          }
+        ]
+      },
+      { ... },
+      { ... }
+    ]
+  }
 
 .. _Graph: ../Reference:-graph#graph
 .. _Edge: ../Reference:-graph#edge
