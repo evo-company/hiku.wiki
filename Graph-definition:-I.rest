@@ -176,12 +176,16 @@ And actor will have a reference to the played character - `character_id`.
           yield [actor[field.name] for field in fields]
   
   def actors_link(ids):
+      # type: (List[int]) -> List[List[int]]
+      """Function to map character id to the list of actor ids"""
       mapping = defaultdict(list)
       for row in data['actor'].values():
           mapping[row['character_id']].append(row['id'])
       return [mapping[id_] for id_ in ids]
   
   def character_link(ids):
+      # type: (List[int]) -> List[int]
+      """Function to map actor id to the character id"""
       mapping = {}
       for row in data['actor'].values():
           mapping[row['id']] = row['character_id']
@@ -207,6 +211,11 @@ And actor will have a reference to the played character - `character_id`.
                edge='character', requires=None),
       ]),
   ])
+
+``actors`` Link_, defined in the ``character`` edge, requires ``id`` field to
+map `characters` to `actors`. That's why ``id`` field was added to the
+``character`` edge. The same work should be done in the ``actor`` edge to
+implement backward ``character`` link.
 
 .. code-block:: clojure
 
