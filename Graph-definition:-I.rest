@@ -13,8 +13,9 @@ And let's create a Python module for our playground (for example ``sandbox.py``)
 .. code-block:: python
 
   from datetime import datetime
+  from collections import defaultdict
 
-  from hiku.graph import Graph, Root, Edge, Field, Link
+  from hiku.graph import Graph, Root, Edge, Field, Link, One, Many
   from hiku.engine import Engine
   from hiku.executors.sync import SyncExecutor
   
