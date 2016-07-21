@@ -1,0 +1,3 @@
+`Hiku` doesn't rely on any specific query language, internally it uses generic
+data structures (query nodes) to describe result and they could be constructed
+by parsing different suitable query languages.
