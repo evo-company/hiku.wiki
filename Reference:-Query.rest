@@ -51,9 +51,9 @@ This query will return result like this:
     "h": ?
   }
 
-By looking only at the query we can't predict types of the links, in this
-example link ``:b`` is of type ``Many``, and link ``:e`` is of type ``One``
-or ``Maybe``.
+By looking only at the query we can't predict types of the graph links,
+in this example link ``:b`` is of type ``Many``, and link ``:e`` is
+of type ``One`` or ``Maybe``.
 
 
 Edge
