@@ -55,6 +55,31 @@ By looking only at the query we can't predict types of the links, in this
 example link ``:b`` is of type ``Many``, and link ``:e`` is of type ``One``
 or ``Maybe``.
 
+
+Edge
+~~~~
+
+*class* ``hiku.query.Edge(fields)``
+
+- ``fields: Sequence[Union[hiku.query.Field, hiku.query.Link]]``
+
+Field
+~~~~~
+
+*class* ``hiku.query.Field(name, options=None)``
+
+- ``name: str``
+- ``options: Optional[Mapping[str, Any]]``
+
+Link
+~~~~
+
+*class* ``hiku.query.Link(name, edge, options=None)``
+
+- ``name: str``
+- ``edge: hiku.query.Edge``
+- ``options: Optional[Mapping[str, Any]]``
+
 .. _edn: https://github.com/edn-format/edn
 .. _Datomic Pull API: http://docs.datomic.com/pull.html
 .. _GraphQL: http://facebook.github.io/graphql/
