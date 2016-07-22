@@ -52,7 +52,7 @@ This query will return result like this:
   }
 
 By looking only at the query we can't predict types of the links, in this
-example link ``b`` is of type ``Many``, and link ``e`` is of type ``One``
+example link ``:b`` is of type ``Many``, and link ``:e`` is of type ``One``
 or ``Maybe``.
 
 .. _edn: https://github.com/edn-format/edn
